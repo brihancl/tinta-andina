@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | Tinta Andina · Librería</title>
+  <meta name="description" content="Conoce la historia, misión y visión de Tinta Andina.">
+  <link rel="icon" type="image/png" href="img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="nosotros">
+
+  <!-- Barra superior -->
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>📞 963 455 701 <span class="ocultar-movil">· Lun a Sáb de 9:00 a 19:00</span></span>
+      <a href="contacto.html">💬 Escríbenos</a>
+    </div>
+  </div>
+
+  <!-- Encabezado -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><img src="img/logo/logo.svg" alt="Tinta Andina - Librería" width="220" height="50"></a>
+      <form class="buscador" action="tienda.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Buscar por título o autor..." aria-label="Buscar libros">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="acciones">
+        <div id="zona-sesion"><a class="enlace-ingreso" href="login.html">👤 <span>Ingresar / Registro</span></a></div>
+        <a class="enlace-carrito" href="carrito.html">🛒 <span class="contador" id="contador-carrito">0</span> <span id="total-carrito">S/ 0.00</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú -->
+  <nav class="menu" aria-label="Menú principal">
+    <div class="contenedor">
+      <button class="boton-menu" type="button" aria-expanded="false">☰ Menú</button>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tienda.html">Tienda</a></li>
+        <li><a href="tienda.html?cat=peruana">Peruanos</a></li>
+        <li><a href="tienda.html?cat=fantasia">Fantasía</a></li>
+        <li><a href="tienda.html?cat=clasicos">Clásicos</a></li>
+        <li><a href="nosotros.html" class="activo" aria-current="page">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <div class="titulo-pagina">
+      <h1>Nosotros</h1>
+      <p>Tinta Andina es una empresa ficticia creada para un proyecto académico.</p>
+    </div>
+
+    <section class="seccion caja">
+      <h2>Nuestra historia</h2>
+      <p>Tinta Andina nació en 2021 en Ilo, Moquegua, cuando dos amigos que se prestaban libros con sus compañeros decidieron convertir esa costumbre en una librería. Empezamos vendiendo por redes sociales y hoy llevamos novelas, clásicos y libros de no ficción a lectores de todo el Perú, siempre con una recomendación hecha por alguien que de verdad los leyó.</p>
+    </section>
+
+    <section class="seccion tarjetas-info">
+      <div class="caja">
+        <h3>Misión</h3>
+        <p>Acercar la lectura a más personas con libros originales a precios justos y recomendaciones personalizadas.</p>
+      </div>
+      <div class="caja">
+        <h3>Visión</h3>
+        <p>Ser al 2030 la librería en línea favorita del sur del Perú, reconocida por formar nuevos lectores.</p>
+      </div>
+      <div class="caja">
+        <h3>Valores</h3>
+        <p>Amor por la lectura, honestidad, buena atención y respeto por nuestra cultura.</p>
+      </div>
+    </section>
+
+    <section class="seccion dos-columnas" style="grid-template-columns:1fr 1fr">
+      <div class="caja">
+        <h2>Horario y contacto</h2>
+        <ul class="lista-datos">
+          <li><strong>Horario:</strong> lunes a sábado de 9:00 a 19:00</li>
+          <li><strong>Teléfono:</strong> 963 455 701</li>
+          <li><strong>Correo:</strong> ventas@tintaandina.pe (ficticio)</li>
+          <li><strong>Dirección:</strong> Ilo, Moquegua, Perú (ubicación referencial)</li>
+        </ul>
+        <a class="boton" href="contacto.html" style="margin-top:16px">Escríbenos</a>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps?q=Plaza+de+Armas+de+Ilo,+Moquegua,+Peru&amp;output=embed" title="Mapa de ubicación referencial" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-columnas">
+        <div>
+          <img class="logo-pie" src="img/logo/logo-blanco.svg" alt="Tinta Andina" width="220" height="50">
+          <p>Libros originales para todas las edades, con recomendaciones de lectores para lectores.</p>
+        </div>
+        <div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li><a href="login.html">Ingresar</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>📍 Ilo, Moquegua (referencial)</li>
+            <li>📞 963 455 701</li>
+            <li>✉ ventas@tintaandina.pe</li>
+            <li>🕘 Lun a Sáb: 9:00 – 19:00</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Redes y medios de pago</h4>
+          <div class="redes">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener"><img src="img/iconos/facebook.svg" alt="Facebook de Tinta Andina" width="32" height="32"></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/iconos/instagram.svg" alt="Instagram de Tinta Andina" width="32" height="32"></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener"><img src="img/iconos/tiktok.svg" alt="TikTok de Tinta Andina" width="32" height="32"></a>
+          </div>
+          <div class="pagos">
+            <img src="img/pagos/yape.svg" alt="Aceptamos Yape" width="64" height="32">
+            <img src="img/pagos/plin.svg" alt="Aceptamos Plin" width="64" height="32">
+            <img src="img/pagos/visa.svg" alt="Aceptamos Visa" width="64" height="32">
+          </div>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span id="anio">2026</span> Tinta Andina · Empresa ficticia con fines educativos. Todos los derechos reservados.</span>
+        <span><a href="nosotros.html">Términos y condiciones</a> · <a href="nosotros.html">Privacidad</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/tienda.js"></script>
+</body>
+</html>

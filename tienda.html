@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda | Tinta Andina · Librería</title>
+  <meta name="description" content="Catálogo de libros con precios en soles y stock.">
+  <link rel="icon" type="image/png" href="img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="tienda">
+
+  <!-- Barra superior -->
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>📞 963 455 701 <span class="ocultar-movil">· Lun a Sáb de 9:00 a 19:00</span></span>
+      <a href="contacto.html">💬 Escríbenos</a>
+    </div>
+  </div>
+
+  <!-- Encabezado -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><img src="img/logo/logo.svg" alt="Tinta Andina - Librería" width="220" height="50"></a>
+      <form class="buscador" action="tienda.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Buscar por título o autor..." aria-label="Buscar libros">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="acciones">
+        <div id="zona-sesion"><a class="enlace-ingreso" href="login.html">👤 <span>Ingresar / Registro</span></a></div>
+        <a class="enlace-carrito" href="carrito.html">🛒 <span class="contador" id="contador-carrito">0</span> <span id="total-carrito">S/ 0.00</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú -->
+  <nav class="menu" aria-label="Menú principal">
+    <div class="contenedor">
+      <button class="boton-menu" type="button" aria-expanded="false">☰ Menú</button>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tienda.html" class="activo" aria-current="page">Tienda</a></li>
+        <li><a href="tienda.html?cat=peruana">Peruanos</a></li>
+        <li><a href="tienda.html?cat=fantasia">Fantasía</a></li>
+        <li><a href="tienda.html?cat=clasicos">Clásicos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+
+    <nav class="ruta" aria-label="Ruta">
+      <a href="index.html">Inicio</a> › <a href="tienda.html">Tienda</a> › <span id="ruta-actual">Todos los libros</span>
+    </nav>
+
+    <div class="tienda">
+      <!-- Filtros -->
+      <aside class="filtros">
+        <h3>Géneros</h3>
+        <div class="filtros-lista">
+            <label><input type="checkbox" value="peruana"> Literatura peruana</label>
+            <label><input type="checkbox" value="fantasia"> Fantasía y juvenil</label>
+            <label><input type="checkbox" value="clasicos"> Clásicos</label>
+            <label><input type="checkbox" value="suspenso"> Suspenso y terror</label>
+            <label><input type="checkbox" value="noficcion"> No ficción</label>
+        </div>
+        <button class="boton boton-borde boton-bloque" type="button" id="limpiar-filtros">Ver todo</button>
+      </aside>
+
+      <!-- Catálogo -->
+      <section>
+        <h1 class="titulo-pagina" style="margin-top:0">Tienda</h1>
+        <p class="resultado-busqueda" id="resultado-busqueda"></p>
+        <div class="grilla-productos" id="catalogo"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-columnas">
+        <div>
+          <img class="logo-pie" src="img/logo/logo-blanco.svg" alt="Tinta Andina" width="220" height="50">
+          <p>Libros originales para todas las edades, con recomendaciones de lectores para lectores.</p>
+        </div>
+        <div>
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li><a href="login.html">Ingresar</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>📍 Ilo, Moquegua (referencial)</li>
+            <li>📞 963 455 701</li>
+            <li>✉ ventas@tintaandina.pe</li>
+            <li>🕘 Lun a Sáb: 9:00 – 19:00</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Redes y medios de pago</h4>
+          <div class="redes">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener"><img src="img/iconos/facebook.svg" alt="Facebook de Tinta Andina" width="32" height="32"></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/iconos/instagram.svg" alt="Instagram de Tinta Andina" width="32" height="32"></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener"><img src="img/iconos/tiktok.svg" alt="TikTok de Tinta Andina" width="32" height="32"></a>
+          </div>
+          <div class="pagos">
+            <img src="img/pagos/yape.svg" alt="Aceptamos Yape" width="64" height="32">
+            <img src="img/pagos/plin.svg" alt="Aceptamos Plin" width="64" height="32">
+            <img src="img/pagos/visa.svg" alt="Aceptamos Visa" width="64" height="32">
+          </div>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© <span id="anio">2026</span> Tinta Andina · Empresa ficticia con fines educativos. Todos los derechos reservados.</span>
+        <span><a href="nosotros.html">Términos y condiciones</a> · <a href="nosotros.html">Privacidad</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/tienda.js"></script>
+</body>
+</html>
