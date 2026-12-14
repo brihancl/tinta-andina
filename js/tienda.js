@@ -1,14 +1,3 @@
-/* =========================================================
-   Tinta Andina · tienda.js
-   Hace funcionar: catálogo de libros, carrito con stock, registro
-   e inicio de sesión, pago simulado (Yape, Plin, Visa de prueba)
-   y formulario de consultas.
-
-   IMPORTANTE: GitHub Pages no tiene base de datos. Todo se guarda
-   en el navegador del visitante con localStorage (demostración).
-   ========================================================= */
-
-/* ---------- 1. CATÁLOGO (15 libros reales, stock imaginario) ---------- */
 const PRODUCTOS = [
   {"id": "b01", "nombre": "La ciudad y los perros", "cat": "peruana", "autor": "Mario Vargas Llosa", "editorial": "Debolsillo", "desc": "La vida de un grupo de cadetes en el Colegio Militar Leoncio Prado.", "precio": 34.9, "stock": 8, "img": "la-ciudad-y-los-perros"},
   {"id": "b02", "nombre": "Todas las sangres", "cat": "peruana", "autor": "José María Arguedas", "editorial": "", "desc": "Un retrato del Perú andino y sus conflictos sociales.", "precio": 75.0, "stock": 4, "img": "todas-las-sangres"},
@@ -35,11 +24,8 @@ const CATEGORIAS = {
   noficcion: "No ficción"
 };
 
-// Pega aquí el enlace de tu formulario de Formspree (https://formspree.io)
-// Ejemplo: "https://formspree.io/f/abcdwxyz"
 const FORMSPREE_URL = "";
 
-/* ---------- 2. FUNCIONES DE APOYO PARA localStorage ---------- */
 function leer(clave, valorPorDefecto) {
   try {
     const dato = localStorage.getItem(clave);
@@ -49,7 +35,7 @@ function leer(clave, valorPorDefecto) {
   }
 }
 function guardar(clave, valor) {
-  try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) { /* almacenamiento no disponible */ }
+  try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {  }
 }
 function soles(numero) {
   return "S/ " + numero.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -58,8 +44,6 @@ function buscarProducto(id) {
   return PRODUCTOS.find(p => p.id === id);
 }
 
-/* ---------- 3. STOCK ----------
-   stock disponible = stock inicial − unidades ya vendidas − unidades en el carrito */
 function vendidos() { return leer("ta_vendidos", {}); }
 function carrito() { return leer("ta_carrito", []); }
 
@@ -71,7 +55,6 @@ function stockDisponible(id) {
   return Math.max(0, p.stock - yaVendidos - enCarrito);
 }
 
-/* ---------- 4. CARRITO ---------- */
 function agregarAlCarrito(id) {
   if (stockDisponible(id) <= 0) {
     alertaSuave("Lo sentimos, ya no hay más stock de este libro.", "error");
@@ -113,7 +96,6 @@ function unidadesCarrito() {
   return carrito().reduce((suma, i) => suma + i.cantidad, 0);
 }
 
-/* ---------- 5. ENCABEZADO: contador del carrito y sesión ---------- */
 function actualizarEncabezado() {
   const contador = document.getElementById("contador-carrito");
   const total = document.getElementById("total-carrito");
@@ -133,7 +115,6 @@ function actualizarEncabezado() {
   }
 }
 
-/* ---------- 6. TARJETAS DE PRODUCTO ---------- */
 function htmlTarjeta(p) {
   const disponible = stockDisponible(p.id);
   let claseStock = "stock-ok", textoStock = "Stock: " + disponible + " unid.";
@@ -183,7 +164,6 @@ function pintarCatalogo() {
   zona.innerHTML = lista.length ? lista.map(htmlTarjeta).join("") : "<p>No encontramos productos con ese filtro.</p>";
   conectarBotones(zona);
 
-  // Ruta (migas de pan)
   const ruta = document.getElementById("ruta-actual");
   if (ruta) ruta.textContent = marcadas.length === 1 ? CATEGORIAS[marcadas[0]] : "Todos los libros";
 }
@@ -205,7 +185,6 @@ function prepararFiltros() {
 
 function refrescarTarjetas() { pintarDestacados(); pintarCatalogo(); }
 
-/* ---------- 7. PÁGINA DEL CARRITO ---------- */
 function pintarCarrito() {
   const cuerpo = document.getElementById("cuerpo-carrito");
   if (!cuerpo) return;
@@ -244,7 +223,6 @@ function pintarResumen() {
   if (irPagar) irPagar.classList.toggle("desactivado", !carrito().length);
 }
 
-/* ---------- 8. REGISTRO E INICIO DE SESIÓN ---------- */
 function prepararLogin() {
   const formRegistro = document.getElementById("form-registro");
   const formIngreso = document.getElementById("form-ingreso");
@@ -291,7 +269,6 @@ function cerrarSesion() {
   if (document.body.dataset.pagina === "pago") location.reload();
 }
 
-/* ---------- 9. PAGO SIMULADO (no procesa dinero) ---------- */
 function prepararPago() {
   const form = document.getElementById("form-pago");
   if (!form) return;
@@ -299,7 +276,6 @@ function prepararPago() {
   const bloqueo = document.getElementById("pago-bloqueado");
   const confirmacion = document.getElementById("pedido-confirmado");
 
-  // Lista resumida del pedido
   const lista = document.getElementById("lista-pedido");
   lista.innerHTML = carrito().map(i => {
     const p = buscarProducto(i.id);
@@ -310,7 +286,6 @@ function prepararPago() {
   if (!sesion) { bloqueo.hidden = false; form.hidden = true; return; }
   if (!carrito().length) { form.querySelector("button[type=submit]").disabled = true; }
 
-  // Mostrar el detalle del método elegido
   const radios = form.querySelectorAll("input[name=metodo]");
   function mostrarMetodo() {
     radios.forEach(r => {
@@ -339,18 +314,15 @@ function prepararPago() {
       if (!/^\d{3}$/.test(cvv)) return mostrar(msj, "El CVV tiene 3 números.", false);
     }
 
-    // Registrar el pedido (sin guardar datos de tarjeta)
     const numeroPedido = "TA-" + Date.now().toString().slice(-6);
     const pedidos = leer("ta_pedidos", []);
     pedidos.push({ numero: numeroPedido, cliente: sesion.correo, metodo: metodo, items: carrito(), total: totalCarrito(), fecha: new Date().toLocaleString("es-PE") });
     guardar("ta_pedidos", pedidos);
 
-    // Descontar el stock vendido
     const v = vendidos();
     carrito().forEach(i => { v[i.id] = (v[i.id] || 0) + i.cantidad; });
     guardar("ta_vendidos", v);
 
-    // Vaciar el carrito
     guardar("ta_carrito", []);
     actualizarEncabezado();
     form.hidden = true;
@@ -362,7 +334,6 @@ function prepararPago() {
   });
 }
 
-// Solo acepta tarjetas Visa de prueba: empiezan con 4, tienen 16 dígitos y pasan el algoritmo de Luhn.
 function esTarjetaDePrueba(numero) {
   const pruebas = ["4111111111111111", "4242424242424242", "4012888888881881"];
   if (!pruebas.includes(numero)) return false;
@@ -375,7 +346,6 @@ function esTarjetaDePrueba(numero) {
   return suma % 10 === 0;
 }
 
-/* ---------- 10. FORMULARIO DE CONSULTAS ---------- */
 function prepararContacto() {
   const form = document.getElementById("form-contacto");
   if (!form) return;
@@ -386,7 +356,6 @@ function prepararContacto() {
     if (!datos.nombre || !datos.correo || !datos.mensaje) return mostrar(msj, "Completa todos los campos.", false);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.correo)) return mostrar(msj, "Escribe un correo válido.", false);
 
-    // Se guarda también en el navegador
     const consultas = leer("ta_consultas", []);
     consultas.push({ ...datos, fecha: new Date().toLocaleString("es-PE") });
     guardar("ta_consultas", consultas);
@@ -404,7 +373,6 @@ function prepararContacto() {
   });
 }
 
-/* ---------- 11. UTILIDADES ---------- */
 function mostrar(elemento, texto, exito) {
   elemento.textContent = texto;
   elemento.className = "mensaje " + (exito ? "ok" : "error");
@@ -438,7 +406,6 @@ function prepararMenuMovil() {
   }
 }
 
-/* ---------- 12. INICIO: se ejecuta en todas las páginas ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   actualizarEncabezado();
   prepararMenuMovil();
