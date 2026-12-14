@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="50" viewBox="0 0 220 50">
+<g>
+  <circle cx="25" cy="25" r="23" fill="#2F6B55"/>
+  <path d="M12 17 L20 11 L25 16 L30 11 L38 17" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="33" cy="10.5" r="2.6" fill="#C2410C"/>
+  <path d="M10 22 Q17.5 19 25 23 V37 Q17.5 33 10 36 Z" fill="#FFFFFF"/>
+  <path d="M40 22 Q32.5 19 25 23 V37 Q32.5 33 40 36 Z" fill="#F5E6C8"/>
+  <path d="M25 23 V37" stroke="#1F4E3D" stroke-width="1.4"/>
+</g>
+<text x="57" y="30" font-family="Lora, Georgia, serif" font-weight="700" font-size="24" fill="#FFFFFF">Tinta <tspan fill="#C2410C">Andina</tspan></text>
+<text x="58" y="44" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="9" letter-spacing="3.1" fill="#D6D3D1">LIBRERÍA</text>
+</svg>
