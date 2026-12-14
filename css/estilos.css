@@ -71,7 +71,7 @@ main { padding-bottom: 48px; }
 .acciones { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .enlace-ingreso { min-height: 44px; display: inline-flex; align-items: center; color: var(--oscuro); font-weight: 600; text-decoration: none; }
 #zona-sesion { display: flex; align-items: center; gap: 10px; }
-.saludo { font-weight: 600; color: var(--oscuro); }
+.estado-sesion { font-weight: 600; color: var(--oscuro); }
 .boton-salir { background: none; border: none; color: var(--error); font-weight: 600; cursor: pointer; min-height: 44px; font-size: 15px; }
 .enlace-carrito {
   min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px;
@@ -88,11 +88,10 @@ main { padding-bottom: 48px; }
 }
 .menu a:hover { background: var(--principal-oscuro); color: #fff; }
 .menu a.activo { color: #fff; background: var(--principal-oscuro); box-shadow: inset 0 -4px 0 var(--acento); }
-.boton-menu { display: none; }
 
 .banner {
   height: 400px; margin-top: 24px; border-radius: var(--radio); overflow: hidden;
-  background: var(--principal) url("../img/banner/banner-principal.jpg") center / cover no-repeat;
+  background: var(--principal) url("../img/banner/banner-principal.png") center / cover no-repeat;
   display: flex; align-items: center; padding: 0 56px;
 }
 .banner-texto { max-width: 540px; color: #E7E5E4; }
@@ -222,11 +221,11 @@ main { padding-bottom: 48px; }
 @media (max-width: 992px) {
   .encabezado .contenedor { gap: 14px; }
   .buscador { max-width: none; }
-  .enlace-ingreso span, .saludo { display: none; }
+  .estado-sesion { display: none; }
   .menu ul { overflow-x: auto; }
   .menu a { padding: 0 12px; white-space: nowrap; }
   .banner { padding: 0 32px; height: 340px;
-    background-image: linear-gradient(90deg, rgba(23,58,46,.92) 0%, rgba(23,58,46,.55) 70%, rgba(23,58,46,.2) 100%), url("../img/banner/banner-principal.jpg"); }
+    background-image: linear-gradient(90deg, rgba(23,58,46,.92) 0%, rgba(23,58,46,.55) 70%, rgba(23,58,46,.2) 100%), url("../img/banner/banner-principal.png"); }
   .beneficios { grid-template-columns: repeat(2, 1fr); }
   .beneficio:nth-child(3) { border-left: none; }
   .categorias { grid-template-columns: repeat(3, 1fr); }
@@ -248,15 +247,9 @@ main { padding-bottom: 48px; }
   .acciones { gap: 6px; }
   .enlace-carrito { padding: 0 10px; font-size: 15px; }
   .buscador { order: 3; flex-basis: 100%; }
-  .menu { height: auto; }
-  .boton-menu {
-    display: flex; align-items: center; gap: 8px; height: 48px; width: 100%;
-    background: none; border: none; color: #fff; font-weight: 600; font-size: 16px; cursor: pointer;
-  }
-  .menu ul { display: none; flex-direction: column; align-items: stretch; height: auto; padding-bottom: 8px; }
-  .menu ul.abierto { display: flex; }
+  .menu { height: 48px; }
   .banner { height: 320px; padding: 0 20px; background-position: 75% center;
-    background-image: linear-gradient(rgba(23,58,46,.8), rgba(23,58,46,.8)), url("../img/banner/banner-principal.jpg"); }
+    background-image: linear-gradient(rgba(23,58,46,.8), rgba(23,58,46,.8)), url("../img/banner/banner-principal.png"); }
   .banner-texto h1 { font-size: 28px; }
   .beneficios, .categorias { grid-template-columns: 1fr; }
   .beneficio + .beneficio { border-left: none; border-top: 1px solid var(--borde); }
@@ -274,3 +267,43 @@ main { padding-bottom: 48px; }
 .desactivado { pointer-events: none; opacity: .5; }
 .metodo-titulo { cursor: pointer; min-height: 32px; }
 .metodo-titulo input { width: 18px; height: 18px; accent-color: var(--acento); }
+
+.boton-salir { text-decoration: none; display: inline-flex; align-items: center; }
+#msg-pago, #msg-login, #msg-registro, #msg-consulta { margin-top: 12px; font-weight: 600; }
+.ok { color: var(--exito); }
+.mal { color: var(--error); }
+#carrito-lista button {
+  min-width: 44px; min-height: 44px; padding: 0 12px; border: 2px solid var(--borde); border-radius: 8px;
+  background: var(--blanco); color: var(--oscuro); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+#carrito-lista button:hover { border-color: var(--principal); }
+#carrito-lista button[data-accion="quitar"] { color: var(--error); }
+.tabla tfoot td { padding: 14px 8px; font-family: "Lora", Georgia, serif; font-size: 20px; color: var(--oscuro); border-top: 2px solid var(--borde); }
+.total-pago { font-family: "Lora", Georgia, serif; font-size: 22px; font-weight: 700; color: var(--oscuro); margin-bottom: 8px; }
+.confirmacion { padding: 20px; border-radius: var(--radio); background: #DCFCE7; color: var(--exito); }
+.confirmacion h2 { color: var(--exito); }
+.confirmacion a { font-weight: 600; }
+.campo-operacion { margin-top: 12px; }
+#form-pago:has(input[value="visa"]:checked) .campo-operacion { display: none; }
+.filtros-lista { list-style: none; }
+.filtros-lista a { display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; color: var(--texto); text-decoration: none; font-weight: 600; }
+.filtros-lista a:hover { background: var(--claro); color: var(--principal); }
+.genero { scroll-margin-top: 16px; margin-bottom: 32px; }
+.genero h2 { margin-bottom: 14px; }
+.catalogo .titulo-pagina { margin-top: 0; margin-bottom: 4px; }
+.catalogo:has(.genero:target) .genero:not(:target) { display: none; }
+.tienda:not(:has(.genero:target)) .filtro-todos,
+.tienda:has(#peruana:target) a[href="#peruana"],
+.tienda:has(#fantasia:target) a[href="#fantasia"],
+.tienda:has(#clasicos:target) a[href="#clasicos"],
+.tienda:has(#suspenso:target) a[href="#suspenso"],
+.tienda:has(#noficcion:target) a[href="#noficcion"] { background: var(--principal); color: var(--blanco); }
+.oculto-busqueda { display: none !important; }
+@media (max-width: 992px) {
+  .filtros-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+}
+@media (max-width: 600px) {
+  .menu ul { overflow-x: auto; }
+  .menu a { padding: 0 12px; white-space: nowrap; }
+  .acciones .enlace-ingreso { font-size: 15px; }
+}
