@@ -288,3 +288,10 @@ main { padding-bottom: 48px; }
   .menu a { padding: 0 12px; white-space: nowrap; }
   .acciones .enlace-ingreso { font-size: 15px; }
 }
+.catalogo:has(.genero:target) .genero:not(:target) { display: none; }
+.tienda:not(:has(.genero:target)) .filtro-todos,
+.tienda:has(#peruana:target) a[href="#peruana"],
+.tienda:has(#fantasia:target) a[href="#fantasia"],
+.tienda:has(#clasicos:target) a[href="#clasicos"],
+.tienda:has(#suspenso:target) a[href="#suspenso"],
+.tienda:has(#noficcion:target) a[href="#noficcion"] { background: var(--principal); color: var(--blanco); }
