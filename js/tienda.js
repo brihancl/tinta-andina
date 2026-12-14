@@ -24,7 +24,7 @@ const CATEGORIAS = {
   noficcion: "No ficción"
 };
 
-const FORMSPREE_URL = "";
+const FORMSPREE_URL = "https://formspree.io/f/xjyrwpvz";
 
 function leer(clave, valorPorDefecto) {
   try {
