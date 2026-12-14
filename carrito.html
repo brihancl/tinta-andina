@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body data-pagina="carrito">
+<body>
 
   <div class="barra-superior">
     <div class="contenedor">
@@ -22,27 +22,28 @@
 
   <header class="encabezado">
     <div class="contenedor">
-      <a class="logo" href="index.html"><img src="img/logo/logo.svg" alt="Tinta Andina - Librería" width="220" height="50"></a>
+      <a class="logo" href="index.html"><img src="img/logo/logo.png" alt="Tinta Andina - Librería" width="220" height="50"></a>
       <form class="buscador" action="tienda.html" method="get" role="search">
         <input type="search" name="q" placeholder="Buscar por título o autor..." aria-label="Buscar libros">
         <button type="submit">Buscar</button>
       </form>
       <div class="acciones">
-        <div id="zona-sesion"><a class="enlace-ingreso" href="login.html">👤 <span>Ingresar / Registro</span></a></div>
-        <a class="enlace-carrito" href="carrito.html">🛒 <span class="contador" id="contador-carrito">0</span> <span id="total-carrito">S/ 0.00</span></a>
+        <span class="estado-sesion">Invitado</span>
+        <a class="enlace-ingreso solo-sin-sesion" href="login.html">Ingresar / Registro</a>
+        <a class="boton-salir solo-con-sesion btn-salir" href="#">Salir</a>
+        <a class="enlace-carrito" href="carrito.html">🛒 Carrito <span class="contador carrito-contador">0</span></a>
       </div>
     </div>
   </header>
 
   <nav class="menu" aria-label="Menú principal">
     <div class="contenedor">
-      <button class="boton-menu" type="button" aria-expanded="false">☰ Menú</button>
       <ul>
         <li><a href="index.html">Inicio</a></li>
         <li><a href="tienda.html">Tienda</a></li>
-        <li><a href="tienda.html?cat=peruana">Peruanos</a></li>
-        <li><a href="tienda.html?cat=fantasia">Fantasía</a></li>
-        <li><a href="tienda.html?cat=clasicos">Clásicos</a></li>
+        <li><a href="tienda.html#peruana">Peruanos</a></li>
+        <li><a href="tienda.html#fantasia">Fantasía</a></li>
+        <li><a href="tienda.html#clasicos">Clásicos</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
@@ -54,24 +55,21 @@
 
     <div class="dos-columnas">
       <section class="caja">
-        <table class="tabla" id="tabla-carrito">
+        <table class="tabla">
           <thead>
             <tr><th>Libro</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th>Quitar</th></tr>
           </thead>
-          <tbody id="cuerpo-carrito"></tbody>
+          <tbody id="carrito-lista"></tbody>
+          <tfoot>
+            <tr><td colspan="3"><strong>Total</strong></td><td colspan="2" id="carrito-total">S/ 0.00</td></tr>
+          </tfoot>
         </table>
-        <div class="carrito-vacio" id="carrito-vacio" hidden>
-          <p>Tu carrito está vacío.</p>
-          <a class="boton" href="tienda.html">Ir a la tienda</a>
-        </div>
       </section>
 
       <aside class="caja">
-        <h2>Resumen</h2>
-        <div class="total-fila"><span>Libros</span><span class="resumen-unidades">0</span></div>
-        <div class="total-fila"><span>Envío</span><span>Gratis</span></div>
-        <div class="total-fila total"><span>Total</span><span class="resumen-total">S/ 0.00</span></div>
-        <a class="boton boton-bloque" id="ir-a-pagar" href="pago.html" style="margin-top:16px">Ir a pagar</a>
+        <h2>¿Listo?</h2>
+        <p>Revisa tus libros y continúa con el pago. Envío gratis a todo el Perú.</p>
+        <a class="boton boton-bloque" href="pago.html" style="margin-top:16px">Ir a pagar</a>
         <a class="boton boton-borde boton-bloque" href="tienda.html" style="margin-top:10px">Seguir comprando</a>
       </aside>
     </div>
@@ -81,7 +79,7 @@
     <div class="contenedor">
       <div class="pie-columnas">
         <div>
-          <img class="logo-pie" src="img/logo/logo-blanco.svg" alt="Tinta Andina" width="220" height="50">
+          <img class="logo-pie" src="img/logo/logo-blanco.png" alt="Tinta Andina" width="220" height="50">
           <p>Libros originales para todas las edades, con recomendaciones de lectores para lectores.</p>
         </div>
         <div>
@@ -106,7 +104,7 @@
         <div>
           <h4>Redes y medios de pago</h4>
           <div class="redes">
-            <a href="https://www.tiktok.com/@liberia.andina" target="_blank" rel="noopener"><img src="img/iconos/tiktok.svg" alt="TikTok de Tinta Andina" width="32" height="32"></a>
+            <a href="https://www.tiktok.com/@liberia.andina" target="_blank" rel="noopener"><img src="img/iconos/tiktok.png" alt="TikTok de Tinta Andina" width="32" height="32"></a>
           </div>
           <div class="pagos">
             <img src="img/pagos/yape.png" alt="Aceptamos Yape" width="40" height="40">
@@ -116,12 +114,12 @@
         </div>
       </div>
       <div class="pie-legal">
-        <span>© <span id="anio">2026</span> Tinta Andina · Empresa ficticia con fines educativos. Todos los derechos reservados.</span>
+        <span>© 2026 Tinta Andina · Empresa ficticia con fines educativos. Todos los derechos reservados.</span>
         <span><a href="nosotros.html">Términos y condiciones</a> · <a href="nosotros.html">Privacidad</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="js/tienda.js"></script>
+  <script src="tienda.js"></script>
 </body>
 </html>
