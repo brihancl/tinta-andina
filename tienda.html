@@ -23,10 +23,6 @@
   <header class="encabezado">
     <div class="contenedor">
       <a class="logo" href="index.html"><img src="img/logo/logo.png" alt="Tinta Andina - Librería" width="220" height="50"></a>
-      <form class="buscador" action="tienda.html" method="get" role="search">
-        <input type="search" name="q" placeholder="Buscar por título o autor..." aria-label="Buscar libros">
-        <button type="submit">Buscar</button>
-      </form>
       <div class="acciones">
         <span class="estado-sesion">Invitado</span>
         <a class="enlace-ingreso solo-sin-sesion" href="login.html">Ingresar / Registro</a>
@@ -60,7 +56,7 @@
       <aside class="filtros">
         <h3>Géneros</h3>
         <ul class="filtros-lista">
-          <li><a href="tienda.html" class="filtro-todos">Todos los libros</a></li>
+          <li><a href="tienda.html">Todos los libros</a></li>
           <li><a href="#peruana">Literatura peruana</a></li>
           <li><a href="#fantasia">Fantasía y juvenil</a></li>
           <li><a href="#clasicos">Clásicos</a></li>
@@ -71,11 +67,10 @@
 
       <div class="catalogo">
         <h1 class="titulo-pagina">Tienda</h1>
-        <p class="resultado-busqueda" id="resultado-busqueda"></p>
         <section class="genero" id="peruana">
           <h2>Literatura peruana</h2>
           <div class="grilla-productos">
-          <article class="producto tarjeta-producto" data-id="b01" data-nombre="La ciudad y los perros" data-precio="34.90" data-stock="8" data-categoria="otro" data-autor="Mario Vargas Llosa">
+          <article class="producto tarjeta-producto" data-id="b01" data-nombre="La ciudad y los perros" data-precio="34.90" data-stock="8" data-categoria="otro">
             <img src="img/libros/la-ciudad-y-los-perros.png" alt="Portada de La ciudad y los perros" width="250" height="250">
             <span class="etiqueta">Literatura peruana</span>
             <h3>La ciudad y los perros</h3>
@@ -85,7 +80,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b02" data-nombre="Todas las sangres" data-precio="75.00" data-stock="4" data-categoria="otro" data-autor="José María Arguedas">
+          <article class="producto tarjeta-producto" data-id="b02" data-nombre="Todas las sangres" data-precio="75.00" data-stock="4" data-categoria="otro">
             <img src="img/libros/todas-las-sangres.png" alt="Portada de Todas las sangres" width="250" height="250">
             <span class="etiqueta">Literatura peruana</span>
             <h3>Todas las sangres</h3>
@@ -95,7 +90,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b03" data-nombre="Paco Yunque" data-precio="59.00" data-stock="6" data-categoria="otro" data-autor="César Vallejo">
+          <article class="producto tarjeta-producto" data-id="b03" data-nombre="Paco Yunque" data-precio="59.00" data-stock="6" data-categoria="otro">
             <img src="img/libros/paco-yunque.png" alt="Portada de Paco Yunque" width="250" height="250">
             <span class="etiqueta">Literatura peruana</span>
             <h3>Paco Yunque</h3>
@@ -110,7 +105,7 @@
         <section class="genero" id="fantasia">
           <h2>Fantasía y juvenil</h2>
           <div class="grilla-productos">
-          <article class="producto tarjeta-producto" data-id="b04" data-nombre="Harry Potter y la piedra filosofal" data-precio="52.90" data-stock="10" data-categoria="otro" data-autor="J. K. Rowling">
+          <article class="producto tarjeta-producto" data-id="b04" data-nombre="Harry Potter y la piedra filosofal" data-precio="52.90" data-stock="10" data-categoria="otro">
             <img src="img/libros/harry-potter-piedra-filosofal.png" alt="Portada de Harry Potter y la piedra filosofal" width="250" height="250">
             <span class="etiqueta">Fantasía y juvenil</span>
             <h3>Harry Potter y la piedra filosofal</h3>
@@ -120,7 +115,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b05" data-nombre="El Hobbit (edición ilustrada)" data-precio="199.90" data-stock="2" data-categoria="otro" data-autor="J. R. R. Tolkien">
+          <article class="producto tarjeta-producto" data-id="b05" data-nombre="El Hobbit (edición ilustrada)" data-precio="199.90" data-stock="2" data-categoria="otro">
             <img src="img/libros/el-hobbit-ilustrado.png" alt="Portada de El Hobbit (edición ilustrada)" width="250" height="250">
             <span class="etiqueta">Fantasía y juvenil</span>
             <h3>El Hobbit (edición ilustrada)</h3>
@@ -130,7 +125,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b06" data-nombre="Los juegos del hambre" data-precio="89.00" data-stock="7" data-categoria="otro" data-autor="Suzanne Collins">
+          <article class="producto tarjeta-producto" data-id="b06" data-nombre="Los juegos del hambre" data-precio="89.00" data-stock="7" data-categoria="otro">
             <img src="img/libros/los-juegos-del-hambre.png" alt="Portada de Los juegos del hambre" width="250" height="250">
             <span class="etiqueta">Fantasía y juvenil</span>
             <h3>Los juegos del hambre</h3>
@@ -145,7 +140,7 @@
         <section class="genero" id="clasicos">
           <h2>Clásicos</h2>
           <div class="grilla-productos">
-          <article class="producto tarjeta-producto" data-id="b07" data-nombre="Cien años de soledad" data-precio="34.90" data-stock="9" data-categoria="otro" data-autor="Gabriel García Márquez">
+          <article class="producto tarjeta-producto" data-id="b07" data-nombre="Cien años de soledad" data-precio="34.90" data-stock="9" data-categoria="otro">
             <img src="img/libros/cien-anos-de-soledad.png" alt="Portada de Cien años de soledad" width="250" height="250">
             <span class="etiqueta">Clásicos</span>
             <h3>Cien años de soledad</h3>
@@ -155,7 +150,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b08" data-nombre="1984" data-precio="28.90" data-stock="12" data-categoria="otro" data-autor="George Orwell">
+          <article class="producto tarjeta-producto" data-id="b08" data-nombre="1984" data-precio="28.90" data-stock="12" data-categoria="otro">
             <img src="img/libros/1984-orwell.png" alt="Portada de 1984" width="250" height="250">
             <span class="etiqueta">Clásicos</span>
             <h3>1984</h3>
@@ -165,7 +160,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b09" data-nombre="El principito" data-precio="75.00" data-stock="5" data-categoria="otro" data-autor="Antoine de Saint-Exupéry">
+          <article class="producto tarjeta-producto" data-id="b09" data-nombre="El principito" data-precio="75.00" data-stock="5" data-categoria="otro">
             <img src="img/libros/el-principito.png" alt="Portada de El principito" width="250" height="250">
             <span class="etiqueta">Clásicos</span>
             <h3>El principito</h3>
@@ -180,7 +175,7 @@
         <section class="genero" id="suspenso">
           <h2>Suspenso y terror</h2>
           <div class="grilla-productos">
-          <article class="producto tarjeta-producto" data-id="b10" data-nombre="El psicoanalista" data-precio="34.90" data-stock="6" data-categoria="otro" data-autor="John Katzenbach">
+          <article class="producto tarjeta-producto" data-id="b10" data-nombre="El psicoanalista" data-precio="34.90" data-stock="6" data-categoria="otro">
             <img src="img/libros/el-psicoanalista.png" alt="Portada de El psicoanalista" width="250" height="250">
             <span class="etiqueta">Suspenso y terror</span>
             <h3>El psicoanalista</h3>
@@ -190,7 +185,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b11" data-nombre="Misery" data-precio="40.90" data-stock="5" data-categoria="otro" data-autor="Stephen King">
+          <article class="producto tarjeta-producto" data-id="b11" data-nombre="Misery" data-precio="40.90" data-stock="5" data-categoria="otro">
             <img src="img/libros/misery.png" alt="Portada de Misery" width="250" height="250">
             <span class="etiqueta">Suspenso y terror</span>
             <h3>Misery</h3>
@@ -200,7 +195,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b12" data-nombre="La larga marcha" data-precio="34.90" data-stock="4" data-categoria="otro" data-autor="Stephen King">
+          <article class="producto tarjeta-producto" data-id="b12" data-nombre="La larga marcha" data-precio="34.90" data-stock="4" data-categoria="otro">
             <img src="img/libros/la-larga-marcha.png" alt="Portada de La larga marcha" width="250" height="250">
             <span class="etiqueta">Suspenso y terror</span>
             <h3>La larga marcha</h3>
@@ -215,7 +210,7 @@
         <section class="genero" id="noficcion">
           <h2>No ficción</h2>
           <div class="grilla-productos">
-          <article class="producto tarjeta-producto" data-id="b13" data-nombre="Hábitos atómicos" data-precio="59.90" data-stock="8" data-categoria="otro" data-autor="James Clear">
+          <article class="producto tarjeta-producto" data-id="b13" data-nombre="Hábitos atómicos" data-precio="59.90" data-stock="8" data-categoria="otro">
             <img src="img/libros/habitos-atomicos.png" alt="Portada de Hábitos atómicos" width="250" height="250">
             <span class="etiqueta">No ficción</span>
             <h3>Hábitos atómicos</h3>
@@ -225,7 +220,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b14" data-nombre="Padre rico, padre pobre" data-precio="34.90" data-stock="7" data-categoria="otro" data-autor="Robert T. Kiyosaki">
+          <article class="producto tarjeta-producto" data-id="b14" data-nombre="Padre rico, padre pobre" data-precio="34.90" data-stock="7" data-categoria="otro">
             <img src="img/libros/padre-rico-padre-pobre.png" alt="Portada de Padre rico, padre pobre" width="250" height="250">
             <span class="etiqueta">No ficción</span>
             <h3>Padre rico, padre pobre</h3>
@@ -235,7 +230,7 @@
             <p class="stock"></p>
             <button class="boton boton-bloque btn-agregar" type="button">Añadir al carrito</button>
           </article>
-          <article class="producto tarjeta-producto" data-id="b15" data-nombre="Sapiens. De animales a dioses" data-precio="58.90" data-stock="6" data-categoria="otro" data-autor="Yuval Noah Harari">
+          <article class="producto tarjeta-producto" data-id="b15" data-nombre="Sapiens. De animales a dioses" data-precio="58.90" data-stock="6" data-categoria="otro">
             <img src="img/libros/sapiens.png" alt="Portada de Sapiens. De animales a dioses" width="250" height="250">
             <span class="etiqueta">No ficción</span>
             <h3>Sapiens. De animales a dioses</h3>
@@ -298,6 +293,5 @@
   </footer>
 
   <script src="tienda.js"></script>
-  <script src="buscador.js"></script>
 </body>
 </html>
