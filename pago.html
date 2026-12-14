@@ -13,7 +13,6 @@
 </head>
 <body data-pagina="pago">
 
-  <!-- Barra superior -->
   <div class="barra-superior">
     <div class="contenedor">
       <span>📞 963 455 701 <span class="ocultar-movil">· Lun a Sáb de 9:00 a 19:00</span></span>
@@ -21,7 +20,6 @@
     </div>
   </div>
 
-  <!-- Encabezado -->
   <header class="encabezado">
     <div class="contenedor">
       <a class="logo" href="index.html"><img src="img/logo/logo.svg" alt="Tinta Andina - Librería" width="220" height="50"></a>
@@ -36,7 +34,6 @@
     </div>
   </header>
 
-  <!-- Menú -->
   <nav class="menu" aria-label="Menú principal">
     <div class="contenedor">
       <button class="boton-menu" type="button" aria-expanded="false">☰ Menú</button>
@@ -60,13 +57,11 @@
 
     <div class="dos-columnas">
       <section class="caja">
-        <!-- Sin sesión -->
         <div id="pago-bloqueado" hidden>
           <p class="aviso aviso-error">Para pagar necesitas iniciar sesión.</p>
           <a class="boton" href="login.html?volver=pago" style="margin-top:14px">Ingresar o registrarme</a>
         </div>
 
-        <!-- Pedido confirmado -->
         <div id="pedido-confirmado" hidden>
           <h2>✔ ¡Pedido confirmado!</h2>
           <p>Número de pedido: <strong id="numero-pedido"></strong></p>
@@ -75,7 +70,6 @@
           <a class="boton" href="tienda.html" style="margin-top:14px">Volver a la tienda</a>
         </div>
 
-        <!-- Pago -->
         <form id="form-pago" novalidate>
           <h2>Método de pago</h2>
 
@@ -112,7 +106,6 @@
         </form>
       </section>
 
-      <!-- Resumen del pedido -->
       <aside class="caja">
         <h2>Resumen del pedido</h2>
         <div id="lista-pedido"></div>
@@ -122,7 +115,6 @@
     </div>
   </main>
 
-  <!-- Pie de página -->
   <footer class="pie">
     <div class="contenedor">
       <div class="pie-columnas">
